@@ -39,6 +39,14 @@ button{background:#8b5e50;color:white;padding:12px 20px;border:0;border-radius:7
 <p id="result"></p>
 <h3>محصولات ثبت‌شده</h3>
 <div id="products"></div>
+ 
+<hr>
+<h3>سفارش‌های مشتریان</h3>
+<button onclick="loadOrders()">نمایش سفارش‌ها</button>
+<div id="orders">
+  هنوز سفارش‌ها بارگذاری نشده‌اند.
+</div>
+
 </div>
 </div>
 
@@ -110,6 +118,50 @@ async function logout(){
  await fetch("/api/admin",{method:"DELETE"});
  location.reload();
 }
+ 
+async function loadOrders(){
+  const box = document.getElementById("orders");
+  box.textContent = "در حال دریافت سفارش‌ها...";
+
+  try{
+    const response = await fetch("/api/orders", {
+      method: "GET",
+      credentials: "same-origin",
+      cache: "no-store"
+    });
+
+    const data = await response.json();
+
+    if(!response.ok){
+      throw new Error(data.message || "دریافت سفارش‌ها ناموفق بود");
+    }
+
+    const orders = data.orders || [];
+
+    if(orders.length === 0){
+      box.textContent = "هنوز سفارشی ثبت نشده است.";
+      return;
+    }
+
+    box.innerHTML = orders.map(order => `
+      <div class="product">
+        <b>سفارش شماره ${Number(order.id)}</b>
+        <p>نام مشتری: ${escapeHTML(order.customer_name)}</p>
+        <p>موبایل: ${escapeHTML(order.phone)}</p>
+        <p>آدرس: ${escapeHTML(order.address)}</p>
+        <p>محصول: ${escapeHTML(order.product_name)}</p>
+        <p>تعداد: ${Number(order.quantity)}</p>
+        <p>مبلغ کل: ${Number(order.total_price).toLocaleString("fa-IR")} تومان</p>
+        <p>وضعیت: ${escapeHTML(order.status)}</p>
+        <p>تاریخ: ${escapeHTML(order.created_at)}</p>
+      </div>
+    `).join("");
+
+  }catch(error){
+    box.textContent = "خطا: " + error.message;
+  }
+}
+
 </script>
 </body>
 </html>
