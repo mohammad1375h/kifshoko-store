@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>فروشگاه کیف‌شوکو</title>
 
+<style>
 * {
   box-sizing: border-box;
 }
@@ -161,6 +162,7 @@ footer {
   color: white;
   margin-top: 50px;
 }
+</style>
 
 </head>
 <body>
@@ -173,37 +175,41 @@ footer {
 <nav>خانه | محصولات | تماس با ما</nav>
 
 <main>
+
 <section class="welcome">
 <h2>به فروشگاه کیف‌شوکو خوش آمدید</h2>
 <p>جدیدترین مدل‌های کیف را اینجا ببینید.</p>
 </section>
 
 <h2>محصولات فروشگاه</h2>
+
 <section class="products" id="products">
 <p>در حال دریافت محصولات...</p>
 </section>
- 
+
 <section id="orderForm" style="display:none;background:white;padding:20px;border-radius:12px;margin-top:25px">
-  <h2>ثبت سفارش</h2>
 
-  <input type="hidden" id="orderProductId">
+<h2>ثبت سفارش</h2>
 
-  <label>نام و نام خانوادگی</label>
-  <input id="customerName" type="text" placeholder="نام کامل">
+<input type="hidden" id="orderProductId">
 
-  <label>شماره موبایل</label>
-  <input id="customerPhone" type="tel" placeholder="شماره موبایل">
+<label>نام و نام خانوادگی</label>
+<input id="customerName" type="text" placeholder="نام کامل">
 
-  <label>آدرس کامل</label>
-  <textarea id="customerAddress" placeholder="آدرس محل تحویل"></textarea>
+<label>شماره موبایل</label>
+<input id="customerPhone" type="tel" placeholder="شماره موبایل">
 
-  <label>تعداد</label>
-  <input id="orderQuantity" type="number" min="1" max="20" value="1">
+<label>آدرس کامل</label>
+<textarea id="customerAddress" placeholder="آدرس محل تحویل"></textarea>
 
-  <button onclick="submitOrder()">تأیید و ثبت سفارش</button>
-  <button onclick="document.getElementById('orderForm').style.display='none'">انصراف</button>
+<label>تعداد</label>
+<input id="orderQuantity" type="number" min="1" max="20" value="1">
 
-  <p id="orderMessage"></p>
+<button onclick="submitOrder()">تأیید و ثبت سفارش</button>
+<button onclick="document.getElementById('orderForm').style.display='none'">انصراف</button>
+
+<p id="orderMessage"></p>
+
 </section>
 
 </main>
@@ -213,6 +219,7 @@ footer {
 </footer>
 
 <script>
+
 function escapeHTML(value){
  return String(value ?? "").replace(/[&<>"']/g,c=>({
   "&":"&amp;",
@@ -224,10 +231,13 @@ function escapeHTML(value){
 }
 
 async function loadProducts(){
+
  const container=document.getElementById("products");
 
  try{
+
   const response=await fetch("/api/products");
+
   if(!response.ok) throw new Error("خطا در دریافت محصولات");
 
   const data=await response.json();
@@ -249,22 +259,28 @@ async function loadProducts(){
   `).join("");
 
  }catch(error){
+
   container.innerHTML="<p>خطا در دریافت محصولات. لطفاً دوباره تلاش کنید.</p>";
+
  }
 }
 
 loadProducts();
- 
+
 function showOrderForm(productId){
+
   document.getElementById("orderProductId").value = productId;
   document.getElementById("orderForm").style.display = "block";
   document.getElementById("orderMessage").textContent = "";
+
   document.getElementById("orderForm").scrollIntoView({
     behavior: "smooth"
   });
+
 }
 
 async function submitOrder(){
+
   const msg = document.getElementById("orderMessage");
   msg.textContent = "در حال ثبت سفارش...";
 
@@ -282,6 +298,7 @@ async function submitOrder(){
   }
 
   try{
+
     const response = await fetch("/api/orders", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
@@ -302,8 +319,11 @@ async function submitOrder(){
     document.getElementById("orderQuantity").value = "1";
 
   }catch(error){
+
     msg.textContent = error.message;
+
   }
+
 }
 
 </script>
