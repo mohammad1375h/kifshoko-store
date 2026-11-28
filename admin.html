@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدیریت کیف‌شوکو</title>
+<style>
+body{font-family:tahoma;background:#f5f2ef;margin:0;padding:20px;color:#333}
+.container{max-width:650px;margin:30px auto;background:white;padding:25px;border-radius:15px}
+h2{text-align:center;color:#8b5e50}
+input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:7px;box-sizing:border-box;font-family:tahoma}
+button{background:#8b5e50;color:white;padding:12px 20px;border:0;border-radius:7px;cursor:pointer;margin-top:10px}
+#panel{display:none}
+#message{color:#b33}
+.product{border-bottom:1px solid #ddd;padding:12px}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>پنل مدیریت کیف‌شوکو</h2>
+
+<div id="login">
+<h3>ورود مدیر</h3>
+<input id="password" type="password" placeholder="رمز مدیریت">
+<button onclick="login()">ورود به پنل</button>
+<p id="message"></p>
+</div>
+
+<div id="panel">
+<h3>افزودن محصول</h3>
+<input id="name" placeholder="نام محصول">
+<input id="price" type="number" placeholder="قیمت به تومان">
+<input id="category" placeholder="دسته‌بندی">
+<input id="stock" type="number" placeholder="موجودی">
+<textarea id="description" placeholder="توضیحات محصول"></textarea>
+<input id="image" placeholder="لینک تصویر محصول">
+<button onclick="addProduct()">ثبت محصول</button>
+<button onclick="logout()">خروج</button>
+<p id="result"></p>
+<h3>محصولات ثبت‌شده</h3>
+<div id="products"></div>
+</div>
+</div>
+
+<script>
+async function login(){
+ const msg=document.getElementById("message");
+ msg.textContent="در حال بررسی...";
+ try{
+  const r=await fetch("/api/admin",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({token:document.getElementById("password").value})
+  });
+  const d=await r.json();
+  if(!r.ok) throw new Error(d.message||"ورود ناموفق بود");
+  document.getElementById("login").style.display="none";
+  document.getElementById("panel").style.display="block";
+  loadProducts();
+ }catch(e){msg.textContent=e.message}
+}
+
+async function loadProducts(){
+ try{
+  const r=await fetch("/api/products");
+  const d=await r.json();
+  const items=d.products||[];
+  document.getElementById("products").innerHTML=items.map(p=>
+   <div class="product"><b>${escapeHTML(p.name)}</b><br>قیمت: ${Number(p.price).toLocaleString("fa-IR")} تومان</div>
+  ).join("")||"هنوز محصولی ثبت نشده است.";
+ }catch(e){document.getElementById("products").textContent="خطا در دریافت محصولات"}
+}
+
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+async function addProduct(){
+ const result=document.getElementById("result");
+ result.textContent="در حال ثبت...";
+ const product={
+  name:document.getElementById("name").value.trim(),
+  price:Number(document.getElementById("price").value),
+  category:document.getElementById("category").value.trim(),
+  stock:Number(document.getElementById("stock").value||0),
+  description:document.getElementById("description").value.trim(),
+  image_url:document.getElementById("image").value.trim()
+ };
+ if(!product.name||!product.price){result.textContent="نام و قیمت را وارد کن";return}
+ try{
+  const r=await fetch("/api/products",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(product)});
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.message||"ثبت محصول ناموفق بود");
+  result.textContent="محصول ثبت شد";
+  loadProducts();
+ }catch(e){result.textContent=e.message}
+}
+async function logout(){
+ await fetch("/api/admin",{method:"DELETE"});
+ location.reload();
+}
+</script>
+</body>
+</html>
