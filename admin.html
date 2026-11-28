@@ -152,13 +152,59 @@ async function loadOrders(){
         <p>محصول: ${escapeHTML(order.product_name)}</p>
         <p>تعداد: ${Number(order.quantity)}</p>
         <p>مبلغ کل: ${Number(order.total_price).toLocaleString("fa-IR")} تومان</p>
-        <p>وضعیت: ${escapeHTML(order.status)}</p>
+        <p>تغییر وضعیت سفارش:</p>
+<select onchange="updateOrderStatus(${Number(order.id)}, this.value)">
+  ${renderStatusOptions(order)}
+</select>
         <p>تاریخ: ${escapeHTML(order.created_at)}</p>
       </div>
     `).join("");
 
   }catch(error){
     box.textContent = "خطا: " + error.message;
+  }
+}
+
+function renderStatusOptions(order){
+  const statuses = [
+    "جدید",
+    "تأیید شده",
+    "در حال آماده‌سازی",
+    "آماده ارسال",
+    "ارسال شده",
+    "لغو شده"
+  ];
+
+  return statuses.map(status => `
+    <option value="${status}"
+      ${order.status === status ? "selected" : ""}>
+      ${status}
+    </option>
+  `).join("");
+}
+
+async function updateOrderStatus(id, status){
+  try{
+    const response = await fetch("/api/orders", {
+      method: "PATCH",
+      headers: {"Content-Type": "application/json"},
+      credentials: "same-origin",
+      body: JSON.stringify({id, status})
+    });
+
+    const data = await response.json();
+
+    if(!response.ok){
+      throw new Error(data.message || "تغییر وضعیت ناموفق بود");
+    }
+
+    alert("وضعیت سفارش با موفقیت تغییر کرد");
+
+    loadOrders();
+
+  }catch(error){
+    alert(error.message);
+    loadOrders();
   }
 }
 
