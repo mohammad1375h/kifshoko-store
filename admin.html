@@ -65,9 +65,8 @@ async function loadProducts(){
   const r=await fetch("/api/products");
   const d=await r.json();
   const items=d.products||[];
-  document.getElementById("products").innerHTML=items.map(p=>
-   <div class="product"><b>${escapeHTML(p.name)}</b><br>قیمت: ${Number(p.price).toLocaleString("fa-IR")} تومان</div>
-  ).join("")||"هنوز محصولی ثبت نشده است.";
+  <CodeBlock language="javascript" editable>
+document.getElementById("products").innerHTML = items.map(p => `
  }catch(e){document.getElementById("products").textContent="خطا در دریافت محصولات"}
 }
 
