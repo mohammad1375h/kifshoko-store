@@ -40,6 +40,30 @@ footer{text-align:center;padding:25px;background:#eee;margin-top:40px}
 <section class="products" id="products">
 <p>در حال دریافت محصولات...</p>
 </section>
+ 
+<section id="orderForm" style="display:none;background:white;padding:20px;border-radius:12px;margin-top:25px">
+  <h2>ثبت سفارش</h2>
+
+  <input type="hidden" id="orderProductId">
+
+  <label>نام و نام خانوادگی</label>
+  <input id="customerName" type="text" placeholder="نام کامل">
+
+  <label>شماره موبایل</label>
+  <input id="customerPhone" type="tel" placeholder="شماره موبایل">
+
+  <label>آدرس کامل</label>
+  <textarea id="customerAddress" placeholder="آدرس محل تحویل"></textarea>
+
+  <label>تعداد</label>
+  <input id="orderQuantity" type="number" min="1" max="20" value="1">
+
+  <button onclick="submitOrder()">تأیید و ثبت سفارش</button>
+  <button onclick="document.getElementById('orderForm').style.display='none'">انصراف</button>
+
+  <p id="orderMessage"></p>
+</section>
+
 </main>
 
 <footer>
@@ -78,7 +102,7 @@ async function loadProducts(){
     <h3>${escapeHTML(product.name)}</h3>
     <p>قیمت: ${Number(product.price).toLocaleString("fa-IR")} تومان</p>
     <p>${escapeHTML(product.description)}</p>
-    <button onclick="alert('به‌زودی امکان سفارش فعال می‌شود')">ثبت سفارش</button>
+    <button onclick="showOrderForm(${product.id})">ثبت سفارش</button>
    </div>
   `).join("");
 
@@ -88,6 +112,58 @@ async function loadProducts(){
 }
 
 loadProducts();
+ 
+function showOrderForm(productId){
+  document.getElementById("orderProductId").value = productId;
+  document.getElementById("orderForm").style.display = "block";
+  document.getElementById("orderMessage").textContent = "";
+  document.getElementById("orderForm").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+async function submitOrder(){
+  const msg = document.getElementById("orderMessage");
+  msg.textContent = "در حال ثبت سفارش...";
+
+  const order = {
+    customer_name: document.getElementById("customerName").value.trim(),
+    phone: document.getElementById("customerPhone").value.trim(),
+    address: document.getElementById("customerAddress").value.trim(),
+    product_id: Number(document.getElementById("orderProductId").value),
+    quantity: Number(document.getElementById("orderQuantity").value)
+  };
+
+  if(!order.customer_name || !order.phone || !order.address){
+    msg.textContent = "لطفاً تمام اطلاعات را وارد کنید.";
+    return;
+  }
+
+  try{
+    const response = await fetch("/api/orders", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(order)
+    });
+
+    const data = await response.json();
+
+    if(!response.ok){
+      throw new Error(data.message || "ثبت سفارش ناموفق بود");
+    }
+
+    msg.textContent = "سفارش شما با موفقیت ثبت شد.";
+
+    document.getElementById("customerName").value = "";
+    document.getElementById("customerPhone").value = "";
+    document.getElementById("customerAddress").value = "";
+    document.getElementById("orderQuantity").value = "1";
+
+  }catch(error){
+    msg.textContent = error.message;
+  }
+}
+
 </script>
 
 </body>
