@@ -157,6 +157,12 @@ async function loadOrders(){
   ${renderStatusOptions(order)}
 </select>
         <p>تاریخ: ${escapeHTML(order.created_at)}</p>
+        
+<button onclick="deleteOrder(${Number(order.id)})"
+style="background:#c0392b">
+حذف سفارش
+</button>
+
       </div>
     `).join("");
 
@@ -205,6 +211,30 @@ async function updateOrderStatus(id, status){
   }catch(error){
     alert(error.message);
     loadOrders();
+  }
+}
+
+async function deleteOrder(id){
+  if(!confirm("آیا مطمئنی می‌خواهی این سفارش حذف شود؟")) return;
+
+  try{
+    const response = await fetch(`/api/orders?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      credentials: "same-origin",
+      cache: "no-store"
+    });
+
+    const data = await response.json();
+
+    if(!response.ok){
+      throw new Error(data.message || "حذف سفارش ناموفق بود");
+    }
+
+    alert("سفارش با موفقیت حذف شد");
+    loadOrders();
+
+  }catch(error){
+    alert(error.message);
   }
 }
 
