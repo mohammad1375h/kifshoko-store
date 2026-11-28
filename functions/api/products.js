@@ -1,3 +1,4 @@
+
 export async function onRequestGet({ env }) {
   const result = await env.DB.prepare(
     "SELECT * FROM products ORDER BY id DESC"
@@ -20,11 +21,11 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    await env.DB.prepare(
+    await env.DB.prepare(`
       INSERT INTO products
       (name, description, price, image_url, category, stock)
       VALUES (?, ?, ?, ?, ?, ?)
-    ).bind(
+    `).bind(
       product.name,
       product.description || "",
       product.price,
@@ -40,7 +41,11 @@ export async function onRequestPost({ request, env }) {
 
   } catch (error) {
     return Response.json(
-      { success: false, message: "خطا در ثبت محصول" },
+      {
+        success: false,
+        message: "خطا در ثبت محصول",
+        error: error.message
+      },
       { status: 500 }
     );
   }
