@@ -15,10 +15,17 @@ body {
   margin: 0;
   font-family: Tahoma, sans-serif;
   color: #49372f;
-  background:
-    radial-gradient(ellipse at 10% 10%, #f5e5d3 0%, transparent 40%),
-    radial-gradient(ellipse at 90% 80%, #ead5bd 0%, transparent 40%),
-    linear-gradient(135deg, #fbf7f0, #eee2d4);
+  background-color: #f5e9dc;
+  background-image:
+    linear-gradient(
+      rgba(250,244,235,0.42),
+      rgba(250,244,235,0.58)
+    ),
+    url("/bag-background.png");
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 header {
@@ -55,7 +62,7 @@ main {
 
 .welcome {
   text-align: center;
-  background: linear-gradient(135deg, #fffaf3, #ead8c5);
+  background: rgba(255,250,243,0.88);
   padding: 55px 15px;
   border-radius: 22px;
   border: 1px solid #e5d1ba;
@@ -163,8 +170,8 @@ footer {
   margin-top: 50px;
 }
 </style>
-
 </head>
+
 <body>
 
 <header>
@@ -211,7 +218,6 @@ footer {
 <p id="orderMessage"></p>
 
 </section>
-
 </main>
 
 <footer>
