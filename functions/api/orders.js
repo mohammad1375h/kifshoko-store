@@ -1,4 +1,87 @@
 
+async function createSession(token, timestamp) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(token),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+
+  const signature = await crypto.subtle.sign(
+    "HMAC",
+    key,
+    new TextEncoder().encode(String(timestamp))
+  );
+
+  const bytes = new Uint8Array(signature);
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+
+  return btoa(binary)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+}
+
+async function isAdmin(request, env) {
+  try {
+    if (!env.ADMIN_TOKEN) return false;
+
+    const cookie = request.headers.get("Cookie") || "";
+    const item = cookie.split(";").find(
+      value => value.trim().startsWith("admin_session=")
+    );
+
+    if (!item) return false;
+
+    const parts = item.trim()
+      .slice("admin_session=".length).split(".");
+
+    if (parts.length !== 2) return false;
+
+    const timestamp = Number(parts[0]);
+    const now = Math.floor(Date.now() / 1000);
+
+    if (
+      !Number.isInteger(timestamp) ||
+      timestamp > now + 60 ||
+      now - timestamp > 43200
+    ) return false;
+
+    return parts[1] === await createSession(env.ADMIN_TOKEN, timestamp);
+  } catch {
+    return false;
+  }
+}
+
+// دریافت سفارش‌ها فقط برای مدیر
+export async function onRequestGet({ request, env }) {
+  if (!await isAdmin(request, env)) {
+    return Response.json(
+      { success: false, message: "دسترسی غیرمجاز" },
+      { status: 401 }
+    );
+  }
+
+  try {
+    const result = await env.DB.prepare(
+      "SELECT * FROM orders ORDER BY id DESC"
+    ).all();
+
+    return Response.json(
+      { success: true, orders: result.results || [] },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  } catch {
+    return Response.json(
+      { success: false, message: "خطا در دریافت سفارش‌ها" },
+      { status: 500 }
+    );
+  }
+}
+
+// ثبت سفارش مشتری
 export async function onRequestPost({ request, env }) {
   try {
     const body = await request.json();
@@ -9,19 +92,20 @@ export async function onRequestPost({ request, env }) {
     const productId = Number(body.product_id);
     const quantity = Number(body.quantity);
 
-    if (!customerName || !phone || !address) {
+    if (
+      !customerName || customerName.length > 100 ||
+      !phone || phone.length > 30 ||
+      !address || address.length > 1000
+    ) {
       return Response.json(
-        { success: false, message: "اطلاعات مشتری کامل نیست" },
+        { success: false, message: "اطلاعات مشتری نامعتبر است" },
         { status: 400 }
       );
     }
 
     if (
-      !Number.isInteger(productId) ||
-      productId < 1 ||
-      !Number.isInteger(quantity) ||
-      quantity < 1 ||
-      quantity > 20
+      !Number.isInteger(productId) || productId < 1 ||
+      !Number.isInteger(quantity) || quantity < 1 || quantity > 20
     ) {
       return Response.json(
         { success: false, message: "محصول یا تعداد نامعتبر است" },
@@ -45,24 +129,12 @@ export async function onRequestPost({ request, env }) {
 
     await env.DB.prepare(`
       INSERT INTO orders (
-        customer_name,
-        phone,
-        address,
-        product_id,
-        product_name,
-        quantity,
-        unit_price,
-        total_price
+        customer_name, phone, address, product_id,
+        product_name, quantity, unit_price, total_price
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `).bind(
-      customerName,
-      phone,
-      address,
-      product.id,
-      product.name,
-      quantity,
-      unitPrice,
-      totalPrice
+      customerName, phone, address, product.id,
+      product.name, quantity, unitPrice, totalPrice
     ).run();
 
     return Response.json({
@@ -70,7 +142,7 @@ export async function onRequestPost({ request, env }) {
       message: "سفارش با موفقیت ثبت شد"
     });
 
-  } catch (error) {
+  } catch {
     return Response.json(
       { success: false, message: "خطا در ثبت سفارش" },
       { status: 500 }
