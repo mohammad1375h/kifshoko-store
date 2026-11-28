@@ -1,4 +1,65 @@
 
+async function createSession(token, timestamp) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(token),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+
+  const signature = await crypto.subtle.sign(
+    "HMAC",
+    key,
+    new TextEncoder().encode(String(timestamp))
+  );
+
+  const bytes = new Uint8Array(signature);
+  let binary = "";
+
+  for (const byte of bytes) {
+    binary += String.fromCharCode(byte);
+  }
+
+  return btoa(binary)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+}
+
+async function isAdmin(request, env) {
+  try {
+    if (!env.ADMIN_TOKEN) return false;
+
+    const cookie = request.headers.get("Cookie") || "";
+    const item = cookie.split(";").find(
+      value => value.trim().startsWith("admin_session=")
+    );
+
+    if (!item) return false;
+
+    const value = item.trim().slice("admin_session=".length);
+    const parts = value.split(".");
+
+    if (parts.length !== 2) return false;
+
+    const timestamp = Number(parts[0]);
+    const now = Math.floor(Date.now() / 1000);
+
+    if (
+      !Number.isInteger(timestamp) ||
+      timestamp > now + 60 ||
+      now - timestamp > 43200
+    ) return false;
+
+    const expected = await createSession(env.ADMIN_TOKEN, timestamp);
+
+    return parts[1] === expected;
+  } catch {
+    return false;
+  }
+}
+
 export async function onRequestGet({ env }) {
   try {
     const result = await env.DB.prepare(
@@ -20,6 +81,15 @@ export async function onRequestGet({ env }) {
 }
 
 export async function onRequestPost({ request, env }) {
+    if (!await isAdmin(request, env)) {
+    return Response.json(
+      {
+        success: false,
+        message: "دسترسی غیرمجاز"
+      },
+      { status: 401 }
+    );
+  }
   try {
     const product = await request.json();
 
