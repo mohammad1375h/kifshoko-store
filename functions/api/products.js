@@ -22,17 +22,17 @@ export async function onRequestPost({ request, env }) {
     }
 
     await env.DB.prepare(`
-      INSERT INTO products
-      (name, description, price, image_url, category, stock)
-      VALUES (?, ?, ?, ?, ?, ?)
-    `).bind(
-      product.name,
-      product.description || "",
-      product.price,
-      product.image_url || "",
-      product.category || "",
-      product.stock || 0
-    ).run();
+  INSERT INTO products
+  (name, description, price, image_url, category, stock)
+  VALUES (?, ?, ?, ?, ?, ?)
+`).bind(
+  product.name,
+  product.description || "",
+  product.price,
+  product.image_url || "",
+  product.category || "",
+  product.stock || 0
+).run();
 
     return Response.json({
       success: true,
