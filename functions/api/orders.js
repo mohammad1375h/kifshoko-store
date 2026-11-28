@@ -149,3 +149,60 @@ export async function onRequestPost({ request, env }) {
     );
   }
 }
+
+export async function onRequestPatch({ request, env }) {
+  if (!await isAdmin(request, env)) {
+    return Response.json(
+      { success: false, message: "دسترسی غیرمجاز" },
+      { status: 401 }
+    );
+  }
+
+  try {
+    const body = await request.json();
+    const id = Number(body.id);
+    const status = String(body.status || "");
+
+    const allowedStatuses = [
+      "جدید",
+      "تأیید شده",
+      "در حال آماده‌سازی",
+      "آماده ارسال",
+      "ارسال شده",
+      "لغو شده"
+    ];
+
+    if (
+      !Number.isInteger(id) ||
+      id < 1 ||
+      !allowedStatuses.includes(status)
+    ) {
+      return Response.json(
+        { success: false, message: "اطلاعات نامعتبر است" },
+        { status: 400 }
+      );
+    }
+
+    const result = await env.DB.prepare(
+      "UPDATE orders SET status = ? WHERE id = ?"
+    ).bind(status, id).run();
+
+    if (!result.meta.changes) {
+      return Response.json(
+        { success: false, message: "سفارش پیدا نشد" },
+        { status: 404 }
+      );
+    }
+
+    return Response.json({
+      success: true,
+      message: "وضعیت سفارش تغییر کرد"
+    });
+
+  } catch {
+    return Response.json(
+      { success: false, message: "خطا در تغییر وضعیت سفارش" },
+      { status: 500 }
+    );
+  }
+}
