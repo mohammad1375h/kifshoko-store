@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -13,35 +14,81 @@ nav{padding:14px;text-align:center;background:#8b5e50;color:white}
 main{max-width:1000px;margin:30px auto;padding:15px}
 .welcome{text-align:center;background:#fff;padding:35px 15px;border-radius:15px}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px}
-.product{background:white;border-radius:14px;padding:20px;text-align:center}
+.product{background:white;border-radius:14px;padding:15px;text-align:center}
 .product img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+.product h3{color:#8b5e50}
 button{background:#8b5e50;color:white;border:0;border-radius:8px;padding:12px 20px;cursor:pointer}
 footer{text-align:center;padding:25px;background:#eee;margin-top:40px}
 </style>
 </head>
 <body>
-<header><h1>کیف‌شوکو</h1><p>زیبایی و کیفیت در کنار هم</p></header>
+
+<header>
+<h1>کیف‌شوکو</h1>
+<p>زیبایی و کیفیت در کنار هم</p>
+</header>
+
 <nav>خانه | محصولات | تماس با ما</nav>
+
 <main>
 <section class="welcome">
 <h2>به فروشگاه کیف‌شوکو خوش آمدید</h2>
 <p>جدیدترین مدل‌های کیف را اینجا ببینید.</p>
 </section>
-<section class="products">
-<div class="product">
-<img src="https://placehold.co/400x300?text=Bag+1" alt="کیف">
-<h3>کیف زنانه مدل ۱</h3>
-<p>قیمت: ۵۰۰٬۰۰۰ تومان</p>
-<button onclick="alert('به‌زودی امکان سفارش فعال می‌شود')">ثبت سفارش</button>
-</div>
-<div class="product">
-<img src="https://placehold.co/400x300?text=Bag+2" alt="کیف">
-<h3>کیف زنانه مدل ۲</h3>
-<p>قیمت: ۶۵۰٬۰۰۰ تومان</p>
-<button onclick="alert('به‌زودی امکان سفارش فعال می‌شود')">ثبت سفارش</button>
-</div>
+
+<h2>محصولات فروشگاه</h2>
+<section class="products" id="products">
+<p>در حال دریافت محصولات...</p>
 </section>
 </main>
-<footer>تمام حقوق برای فروشگاه کیف‌شوکو محفوظ است.</footer>
+
+<footer>
+تمام حقوق برای فروشگاه کیف‌شوکو محفوظ است.
+</footer>
+
+<script>
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+async function loadProducts(){
+ const container=document.getElementById("products");
+
+ try{
+  const response=await fetch("/api/products");
+  if(!response.ok) throw new Error("خطا در دریافت محصولات");
+
+  const data=await response.json();
+  const products=data.products || [];
+
+  if(products.length===0){
+   container.innerHTML="<p>هنوز محصولی ثبت نشده است.</p>";
+   return;
+  }
+
+  container.innerHTML=products.map(product=>`
+   <div class="product">
+    <img src="${escapeHTML(product.image_url || "https://placehold.co/400x300?text=Bag")}" alt="${escapeHTML(product.name)}">
+    <h3>${escapeHTML(product.name)}</h3>
+    <p>قیمت: ${Number(product.price).toLocaleString("fa-IR")} تومان</p>
+    <p>${escapeHTML(product.description)}</p>
+    <button onclick="alert('به‌زودی امکان سفارش فعال می‌شود')">ثبت سفارش</button>
+   </div>
+  `).join("");
+
+ }catch(error){
+  container.innerHTML="<p>خطا در دریافت محصولات. لطفاً دوباره تلاش کنید.</p>";
+ }
+}
+
+loadProducts();
+</script>
+
 </body>
 </html>
