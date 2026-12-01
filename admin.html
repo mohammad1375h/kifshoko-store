@@ -151,7 +151,18 @@ async function loadOrders(){
         <p>آدرس: ${escapeHTML(order.address)}</p>
         <p>محصول: ${escapeHTML(order.product_name)}</p>
         <p>تعداد: ${Number(order.quantity)}</p>
-        <p>مبلغ کل: ${Number(order.total_price).toLocaleString("fa-IR")} تومان</p>
+
+<p>
+  روش ارسال:
+  ${escapeHTML(order.shipping_method || "ثبت نشده")}
+</p>
+
+<p>
+  هزینه ارسال:
+  پس از هماهنگی با مشتری
+</p>
+
+<p>مبلغ کل: ${Number(order.total_price).toLocaleString("fa-IR")} تومان</p>
         <p>تغییر وضعیت سفارش:</p>
 <select onchange="updateOrderStatus(${Number(order.id)}, this.value)">
   ${renderStatusOptions(order)}
