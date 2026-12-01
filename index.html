@@ -283,11 +283,19 @@ async function loadProducts(){
    <div class="product">
     <img src="${escapeHTML(product.image_url || "https://placehold.co/400x300?text=Bag")}" alt="${escapeHTML(product.name)}">
     <h3>${escapeHTML(product.name)}</h3>
-    <p>قیمت: ${Number(product.price).toLocaleString("fa-IR")} تومان</p>
-    <p>${escapeHTML(product.description)}</p>
-    <button onclick="showOrderForm(${product.id})">ثبت سفارش</button>
-   </div>
-  `).join("");
+<p class="product-price">
+  قیمت: ${Number(product.price).toLocaleString("fa-IR")} تومان
+</p>
+
+<p>${escapeHTML(product.description)}</p>
+
+<div class="product-details">
+  <p><strong>رنگ‌بندی:</strong> ${escapeHTML(product.colors || "ثبت نشده")}</p>
+  <p><strong>موجودی انبار:</strong> ${Number(product.stock || 0).toLocaleString("fa-IR")} عدد</p>
+  <p><strong>ابعاد کیف:</strong> ${escapeHTML(product.bag_size || "ثبت نشده")}</p>
+</div>
+
+<button onclick="showOrderForm(${product.id})">ثبت سفارش</button>
 
  }catch(error){
 
@@ -366,7 +374,32 @@ document.querySelectorAll('input[name="shippingMethod"]').forEach(input => {
   }
 
 }
+/* مشخصات محصولات */
+.product-details {
+  background: #faf3eb;
+  border: 1px solid #ead8c5;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 15px 0;
+  text-align: right;
+  font-size: 14px;
+  line-height: 2.2;
+}
 
+.product-details p {
+  margin: 3px 0;
+  color: #76503d;
+}
+
+.product-details strong {
+  color: #80543e;
+}
+
+.product-price {
+  color: #80543e;
+  font-size: 17px;
+  font-weight: bold;
+}
 </script>
 
 </body>
