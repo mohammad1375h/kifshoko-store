@@ -80,11 +80,24 @@ async function loadProducts(){
   const items=d.products||[];
 
   document.getElementById("products").innerHTML =
-   items.map(p => `
-    <div class="product">
-      <b>${escapeHTML(p.name)}</b><br>
-      قیمت: ${Number(p.price).toLocaleString("fa-IR")} تومان
-    </div>
+ items.map(p => `
+  <div class="product">
+    <b>${escapeHTML(p.name)}</b><br>
+    قیمت: ${Number(p.price).toLocaleString("fa-IR")} تومان
+    <br>
+    رنگ‌بندی: ${escapeHTML(p.colors || "ثبت نشده")}
+    <br>
+    ابعاد: ${escapeHTML(p.bag_size || "ثبت نشده")}
+    <br>
+    موجودی: ${Number(p.stock || 0)}
+    <br>
+    <button
+      onclick="deleteProduct(${Number(p.id)})"
+      style="background:#c0392b">
+      حذف محصول
+    </button>
+  </div>
+`).join("") || "هنوز محصولی ثبت نشده است.";
    `).join("") || "هنوز محصولی ثبت نشده است.";
 
  }catch(e){
@@ -151,6 +164,34 @@ async function loadOrders(){
     box.innerHTML = orders.map(order => `
       <div class="product">
         <b>سفارش شماره ${Number(order.id)}</b>
+    async function deleteProduct(id) {
+  if (!confirm("آیا مطمئنی می‌خواهی این محصول از فروشگاه حذف شود؟")) {
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `/api/products?id=${encodeURIComponent(id)}`,
+      {
+        method: "DELETE",
+        credentials: "same-origin",
+        cache: "no-store"
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "حذف محصول ناموفق بود");
+    }
+
+    alert("محصول با موفقیت حذف شد");
+    loadProducts();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
         <p>نام مشتری: ${escapeHTML(order.customer_name)}</p>
         <p>موبایل: ${escapeHTML(order.phone)}</p>
         <p>آدرس: ${escapeHTML(order.address)}</p>
