@@ -121,8 +121,7 @@ select {
 
   <input id="image" placeholder="لینک تصویر محصول">
 
-  <button onclick="addProduct()">ثبت محصول</button>
-
+if(!r.ok) throw new Error((d.message || "خطا") + (d.error ? " - " + d.error : ""));
   <button onclick="logout()">خروج</button>
 
   <p id="result"></p>
