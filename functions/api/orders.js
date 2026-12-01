@@ -91,6 +91,13 @@ export async function onRequestPost({ request, env }) {
     const address = String(body.address || "").trim();
     const productId = Number(body.product_id);
     const quantity = Number(body.quantity);
+    const shippingMethod = String(body.shipping_method || "").trim();
+
+    const allowedShippingMethods = [
+      "پیک",
+      "پست پیشتاز",
+      "تیپاکس"
+    ];
 
     if (
       !customerName || customerName.length > 100 ||
@@ -113,6 +120,13 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
+    if (!allowedShippingMethods.includes(shippingMethod)) {
+      return Response.json(
+        { success: false, message: "روش ارسال را انتخاب کنید" },
+        { status: 400 }
+      );
+    }
+
     const product = await env.DB.prepare(
       "SELECT id, name, price FROM products WHERE id = ?"
     ).bind(productId).first();
@@ -130,11 +144,13 @@ export async function onRequestPost({ request, env }) {
     await env.DB.prepare(`
       INSERT INTO orders (
         customer_name, phone, address, product_id,
-        product_name, quantity, unit_price, total_price
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        product_name, quantity, unit_price, total_price,
+        shipping_method
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).bind(
       customerName, phone, address, product.id,
-      product.name, quantity, unitPrice, totalPrice
+      product.name, quantity, unitPrice, totalPrice,
+      shippingMethod
     ).run();
 
     return Response.json({
@@ -150,6 +166,7 @@ export async function onRequestPost({ request, env }) {
   }
 }
 
+// تغییر وضعیت سفارش
 export async function onRequestPatch({ request, env }) {
   if (!await isAdmin(request, env)) {
     return Response.json(
