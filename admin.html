@@ -121,7 +121,7 @@ select {
 
   <input id="image" placeholder="لینک تصویر محصول">
 
-if(!r.ok) throw new Error((d.message || "خطا") + (d.error ? " - " + d.error : ""));
+  <button onclick="addProduct()">ثبت محصول</button>
   <button onclick="logout()">خروج</button>
 
   <p id="result"></p>
@@ -347,7 +347,10 @@ async function addProduct() {
     const d = await r.json();
 
     if (!r.ok) {
-      throw new Error(d.message || "ثبت محصول ناموفق بود");
+      throw new Error(
+        (d.message || "ثبت محصول ناموفق بود") +
+        (d.error ? " - " + d.error : "")
+      );
     }
 
     result.textContent = "محصول با موفقیت ثبت شد";
