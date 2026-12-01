@@ -60,6 +60,7 @@ async function isAdmin(request, env) {
   }
 }
 
+// دریافت محصولات
 export async function onRequestGet({ env }) {
   try {
     const result = await env.DB.prepare(
@@ -80,16 +81,15 @@ export async function onRequestGet({ env }) {
   }
 }
 
+// ثبت محصول جدید
 export async function onRequestPost({ request, env }) {
-    if (!await isAdmin(request, env)) {
-    return Response.json(
-      {
-        success: false,
-        message: "دسترسی غیرمجاز"
-      },
-      { status: 401 }
-    );
+  if (!await isAdmin(request, env)) {
+    return Response.json({
+      success: false,
+      message: "دسترسی غیرمجاز"
+    }, { status: 401 });
   }
+
   try {
     const product = await request.json();
 
@@ -100,7 +100,11 @@ export async function onRequestPost({ request, env }) {
       }, { status: 400 });
     }
 
-    const sql = "INSERT INTO products (name, description, price, image_url, category, stock) VALUES (?, ?, ?, ?, ?, ?)";
+    const sql = `
+      INSERT INTO products
+      (name, description, price, image_url, category, stock, colors, bag_size)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `;
 
     await env.DB.prepare(sql).bind(
       product.name,
@@ -108,7 +112,9 @@ export async function onRequestPost({ request, env }) {
       product.price,
       product.image_url || "",
       product.category || "",
-      product.stock || 0
+      product.stock || 0,
+      product.colors || "",
+      product.bag_size || ""
     ).run();
 
     return Response.json({
@@ -120,6 +126,51 @@ export async function onRequestPost({ request, env }) {
     return Response.json({
       success: false,
       message: "خطا در ثبت محصول",
+      error: error.message
+    }, { status: 500 });
+  }
+}
+
+// حذف محصول
+export async function onRequestDelete({ request, env }) {
+  if (!await isAdmin(request, env)) {
+    return Response.json({
+      success: false,
+      message: "دسترسی غیرمجاز"
+    }, { status: 401 });
+  }
+
+  try {
+    const url = new URL(request.url);
+    const id = Number(url.searchParams.get("id"));
+
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      return Response.json({
+        success: false,
+        message: "شناسه محصول نامعتبر است"
+      }, { status: 400 });
+    }
+
+    const result = await env.DB.prepare(
+      "DELETE FROM products WHERE id = ?"
+    ).bind(id).run();
+
+    if (!result.meta || result.meta.changes === 0) {
+      return Response.json({
+        success: false,
+        message: "محصول موردنظر پیدا نشد"
+      }, { status: 404 });
+    }
+
+    return Response.json({
+      success: true,
+      message: "محصول با موفقیت حذف شد"
+    });
+
+  } catch (error) {
+    return Response.json({
+      success: false,
+      message: "خطا در حذف محصول",
       error: error.message
     }, { status: 500 });
   }
