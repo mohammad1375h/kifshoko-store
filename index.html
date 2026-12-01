@@ -315,19 +315,27 @@ async function submitOrder(){
   const msg = document.getElementById("orderMessage");
   msg.textContent = "در حال ثبت سفارش...";
 
-  const order = {
-    customer_name: document.getElementById("customerName").value.trim(),
-    phone: document.getElementById("customerPhone").value.trim(),
-    address: document.getElementById("customerAddress").value.trim(),
-    product_id: Number(document.getElementById("orderProductId").value),
-    quantity: Number(document.getElementById("orderQuantity").value)
-  };
+ const selectedShipping = document.querySelector(
+  'input[name="shippingMethod"]:checked'
+);
+
+const order = {
+  customer_name: document.getElementById("customerName").value.trim(),
+  phone: document.getElementById("customerPhone").value.trim(),
+  address: document.getElementById("customerAddress").value.trim(),
+  product_id: Number(document.getElementById("orderProductId").value),
+  quantity: Number(document.getElementById("orderQuantity").value),
+  shipping_method: selectedShipping ? selectedShipping.value : ""
+};
 
   if(!order.customer_name || !order.phone || !order.address){
     msg.textContent = "لطفاً تمام اطلاعات را وارد کنید.";
     return;
   }
-
+if(!order.shipping_method){
+  msg.textContent = "لطفاً روش ارسال را انتخاب کنید.";
+  return;
+}
   try{
 
     const response = await fetch("/api/orders", {
@@ -348,7 +356,9 @@ async function submitOrder(){
     document.getElementById("customerPhone").value = "";
     document.getElementById("customerAddress").value = "";
     document.getElementById("orderQuantity").value = "1";
-
+document.querySelectorAll('input[name="shippingMethod"]').forEach(input => {
+  input.checked = false;
+});
   }catch(error){
 
     msg.textContent = error.message;
