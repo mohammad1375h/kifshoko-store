@@ -99,6 +99,7 @@ main > h2 {
   border: 1px solid #eadbc9;
   box-shadow: 0 6px 20px rgba(80,55,35,0.08);
   transition: transform 0.25s, box-shadow 0.25s;
+  min-width: 0;
 }
 
 .product:hover {
@@ -123,258 +124,12 @@ main > h2 {
   color: #6d5a4d;
 }
 
-button {
-  background: linear-gradient(135deg, #926447, #68432f);
-  color: white;
-  border: 0;
-  border-radius: 10px;
-  padding: 12px 20px;
-  cursor: pointer;
-  font-family: Tahoma;
-  font-size: 14px;
-  margin: 5px;
-}
-
-button:hover {
-  background: #533522;
-}
-
-#orderForm {
-  background: #fffaf4 !important;
-  border: 1px solid #e6d4c0;
-  box-shadow: 0 8px 25px rgba(80,55,35,0.1);
-}
-
-#orderForm input,
-#orderForm textarea {
-  display: block;
-  width: 100%;
-  padding: 13px;
-  margin: 10px 0 18px;
-  border: 1px solid #dfcbb7;
-  border-radius: 9px;
-  font-family: Tahoma;
-  background: white;
-}
-
-#orderForm label {
-  color: #76503d;
+.product-price {
+  color: #80543e !important;
+  font-size: 17px;
   font-weight: bold;
 }
 
-footer {
-  text-align: center;
-  padding: 28px 15px;
-  background: #76503d;
-  color: white;
-  margin-top: 50px;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-<h1>کیف‌شوکو</h1>
-<p>زیبایی و کیفیت در کنار هم</p>
-</header>
-
-<nav>خانه | محصولات | تماس با ما</nav>
-
-<main>
-
-<section class="welcome">
-<h2>به فروشگاه کیف‌شوکو خوش آمدید</h2>
-<p>جدیدترین مدل‌های کیف را اینجا ببینید.</p>
-</section>
-
-<h2>محصولات فروشگاه</h2>
-
-<section class="products" id="products">
-<p>در حال دریافت محصولات...</p>
-</section>
-
-<section id="orderForm" style="display:none;background:white;padding:20px;border-radius:12px;margin-top:25px">
-
-<h2>ثبت سفارش</h2>
-
-<input type="hidden" id="orderProductId">
-
-<label>نام و نام خانوادگی</label>
-<input id="customerName" type="text" placeholder="نام کامل">
-
-<label>شماره موبایل</label>
-<input id="customerPhone" type="tel" placeholder="شماره موبایل">
-
-<label>آدرس کامل</label>
-<textarea id="customerAddress" placeholder="آدرس محل تحویل"></textarea>
-
-<label>تعداد</label>
-<input id="orderQuantity" type="number" min="1" max="20" value="1">
-<label>روش ارسال</label>
-
-<div style="margin:12px 0 20px;line-height:2.5">
-
-  <label style="font-weight:normal">
-    <input type="radio" name="shippingMethod" value="پیک">
-    ارسال با پیک
-  </label>
-  <br>
-
-  <label style="font-weight:normal">
-    <input type="radio" name="shippingMethod" value="پست پیشتاز">
-    ارسال با پست پیشتاز
-  </label>
-  <br>
-
-  <label style="font-weight:normal">
-    <input type="radio" name="shippingMethod" value="تیپاکس">
-    ارسال با تیپاکس
-  </label>
-
-</div>
-
-<p style="color:#80543e">
-  هزینه ارسال پس از هماهنگی با مشتری مشخص خواهد شد.
-</p>
-<button onclick="submitOrder()">تأیید و ثبت سفارش</button>
-<button onclick="document.getElementById('orderForm').style.display='none'">انصراف</button>
-
-<p id="orderMessage"></p>
-
-</section>
-</main>
-
-<footer>
-تمام حقوق برای فروشگاه کیف‌شوکو محفوظ است.
-</footer>
-
-<script>
-
-function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
-}
-
-async function loadProducts(){
-
- const container=document.getElementById("products");
-
- try{
-
-  const response=await fetch("/api/products");
-
-  if(!response.ok) throw new Error("خطا در دریافت محصولات");
-
-  const data=await response.json();
-  const products=data.products || [];
-
-  if(products.length===0){
-   container.innerHTML="<p>هنوز محصولی ثبت نشده است.</p>";
-   return;
-  }
-
-  container.innerHTML=products.map(product=>`
-   <div class="product">
-    <img src="${escapeHTML(product.image_url || "https://placehold.co/400x300?text=Bag")}" alt="${escapeHTML(product.name)}">
-    <h3>${escapeHTML(product.name)}</h3>
-<p class="product-price">
-  قیمت: ${Number(product.price).toLocaleString("fa-IR")} تومان
-</p>
-
-<p>${escapeHTML(product.description)}</p>
-
-<div class="product-details">
-  <p><strong>رنگ‌بندی:</strong> ${escapeHTML(product.colors || "ثبت نشده")}</p>
-  <p><strong>موجودی انبار:</strong> ${Number(product.stock || 0).toLocaleString("fa-IR")} عدد</p>
-  <p><strong>ابعاد کیف:</strong> ${escapeHTML(product.bag_size || "ثبت نشده")}</p>
-</div>
-
-<button onclick="showOrderForm(${product.id})">ثبت سفارش</button>
-
- }catch(error){
-
-  container.innerHTML="<p>خطا در دریافت محصولات. لطفاً دوباره تلاش کنید.</p>";
-
- }
-}
-
-loadProducts();
-
-function showOrderForm(productId){
-
-  document.getElementById("orderProductId").value = productId;
-  document.getElementById("orderForm").style.display = "block";
-  document.getElementById("orderMessage").textContent = "";
-
-  document.getElementById("orderForm").scrollIntoView({
-    behavior: "smooth"
-  });
-
-}
-
-async function submitOrder(){
-
-  const msg = document.getElementById("orderMessage");
-  msg.textContent = "در حال ثبت سفارش...";
-
- const selectedShipping = document.querySelector(
-  'input[name="shippingMethod"]:checked'
-);
-
-const order = {
-  customer_name: document.getElementById("customerName").value.trim(),
-  phone: document.getElementById("customerPhone").value.trim(),
-  address: document.getElementById("customerAddress").value.trim(),
-  product_id: Number(document.getElementById("orderProductId").value),
-  quantity: Number(document.getElementById("orderQuantity").value),
-  shipping_method: selectedShipping ? selectedShipping.value : ""
-};
-
-  if(!order.customer_name || !order.phone || !order.address){
-    msg.textContent = "لطفاً تمام اطلاعات را وارد کنید.";
-    return;
-  }
-if(!order.shipping_method){
-  msg.textContent = "لطفاً روش ارسال را انتخاب کنید.";
-  return;
-}
-  try{
-
-    const response = await fetch("/api/orders", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify(order)
-    });
-
-    const data = await response.json();
-
-    if(!response.ok){
-      throw new Error(data.message || "ثبت سفارش ناموفق بود");
-    }
-
-    msg.textContent = "سفارش شما با موفقیت ثبت شد.";
-
-    document.getElementById("customerName").value = "";
-    document.getElementById("customerPhone").value = "";
-    document.getElementById("customerAddress").value = "";
-    document.getElementById("orderQuantity").value = "1";
-document.querySelectorAll('input[name="shippingMethod"]').forEach(input => {
-  input.checked = false;
-});
-  }catch(error){
-
-    msg.textContent = error.message;
-
-  }
-
-}
-/* مشخصات محصولات */
 .product-details {
   background: #faf3eb;
   border: 1px solid #ead8c5;
@@ -395,11 +150,334 @@ document.querySelectorAll('input[name="shippingMethod"]').forEach(input => {
   color: #80543e;
 }
 
-.product-price {
-  color: #80543e;
-  font-size: 17px;
+button {
+  background: linear-gradient(135deg, #926447, #68432f);
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-family: Tahoma;
+  font-size: 14px;
+  margin: 5px;
+}
+
+button:hover {
+  background: #533522;
+}
+
+#orderForm {
+  display: none;
+  background: #fffaf4;
+  border: 1px solid #e6d4c0;
+  box-shadow: 0 8px 25px rgba(80,55,35,0.1);
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 25px;
+  width: 100%;
+}
+
+#orderForm input:not([type="radio"]),
+#orderForm textarea {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0 18px;
+  border: 1px solid #dfcbb7;
+  border-radius: 9px;
+  font-family: Tahoma;
+  background: white;
+}
+
+#orderForm label {
+  color: #76503d;
   font-weight: bold;
 }
+
+#orderForm .shipping-option {
+  font-weight: normal;
+  display: inline-block;
+  margin: 5px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 28px 15px;
+  background: #76503d;
+  color: white;
+  margin-top: 50px;
+}
+
+@media (max-width: 600px) {
+  main {
+    margin: 15px auto;
+    padding: 10px;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 27px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>کیف‌شوکو</h1>
+  <p>زیبایی و کیفیت در کنار هم</p>
+</header>
+
+<nav>خانه | محصولات | تماس با ما</nav>
+
+<main>
+
+<section class="welcome">
+  <h2>به فروشگاه کیف‌شوکو خوش آمدید</h2>
+  <p>جدیدترین مدل‌های کیف را اینجا ببینید.</p>
+</section>
+
+<h2>محصولات فروشگاه</h2>
+
+<section class="products" id="products">
+  <p>در حال دریافت محصولات...</p>
+</section>
+
+<section id="orderForm">
+
+  <h2>ثبت سفارش</h2>
+
+  <input type="hidden" id="orderProductId">
+
+  <label>نام و نام خانوادگی</label>
+  <input id="customerName" type="text" placeholder="نام کامل">
+
+  <label>شماره موبایل</label>
+  <input id="customerPhone" type="tel" placeholder="شماره موبایل">
+
+  <label>آدرس کامل</label>
+  <textarea id="customerAddress" placeholder="آدرس محل تحویل"></textarea>
+
+  <label>تعداد</label>
+  <input id="orderQuantity" type="number" min="1" max="20" value="1">
+
+  <label>روش ارسال</label>
+
+  <div style="margin:12px 0 20px;line-height:2.5">
+
+    <label class="shipping-option">
+      <input type="radio" name="shippingMethod" value="پیک">
+      ارسال با پیک
+    </label>
+    <br>
+
+    <label class="shipping-option">
+      <input type="radio" name="shippingMethod" value="پست پیشتاز">
+      ارسال با پست پیشتاز
+    </label>
+    <br>
+
+    <label class="shipping-option">
+      <input type="radio" name="shippingMethod" value="تیپاکس">
+      ارسال با تیپاکس
+    </label>
+
+  </div>
+
+  <p style="color:#80543e">
+    هزینه ارسال پس از هماهنگی با مشتری مشخص خواهد شد.
+  </p>
+
+  <button onclick="submitOrder()">تأیید و ثبت سفارش</button>
+
+  <button onclick="closeOrderForm()">انصراف</button>
+
+  <p id="orderMessage"></p>
+
+</section>
+
+</main>
+
+<footer>
+  تمام حقوق برای فروشگاه کیف‌شوکو محفوظ است.
+</footer>
+
+<script>
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
+
+async function loadProducts() {
+
+  const container = document.getElementById("products");
+
+  try {
+
+    const response = await fetch("/api/products");
+
+    if (!response.ok) {
+      throw new Error("خطا در دریافت محصولات");
+    }
+
+    const data = await response.json();
+    const products = data.products || [];
+
+    if (products.length === 0) {
+      container.innerHTML = "<p>هنوز محصولی ثبت نشده است.</p>";
+      return;
+    }
+
+    container.innerHTML = products.map(product => `
+      <div class="product">
+
+        <img
+          src="${escapeHTML(product.image_url || "https://placehold.co/400x300?text=Bag")}"
+          alt="${escapeHTML(product.name)}"
+        >
+
+        <h3>${escapeHTML(product.name)}</h3>
+
+        <p class="product-price">
+          قیمت: ${Number(product.price).toLocaleString("fa-IR")} تومان
+        </p>
+
+        <p>${escapeHTML(product.description)}</p>
+
+        <div class="product-details">
+
+          <p>
+            <strong>رنگ‌بندی:</strong>
+            ${escapeHTML(product.colors || "ثبت نشده")}
+          </p>
+
+          <p>
+            <strong>موجودی انبار:</strong>
+            ${Number(product.stock || 0).toLocaleString("fa-IR")} عدد
+          </p>
+
+          <p>
+            <strong>ابعاد کیف:</strong>
+            ${escapeHTML(product.bag_size || "ثبت نشده")}
+          </p>
+
+        </div>
+
+        <button onclick="showOrderForm(${Number(product.id)})">
+          ثبت سفارش
+        </button>
+
+      </div>
+    `).join("");
+
+  } catch (error) {
+
+    container.innerHTML =
+      "<p>خطا در دریافت محصولات. لطفاً دوباره تلاش کنید.</p>";
+
+  }
+}
+
+loadProducts();
+
+function showOrderForm(productId) {
+
+  document.getElementById("orderProductId").value = productId;
+
+  const form = document.getElementById("orderForm");
+  form.style.display = "block";
+
+  document.getElementById("orderMessage").textContent = "";
+
+  form.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+}
+
+function closeOrderForm() {
+
+  document.getElementById("orderForm").style.display = "none";
+
+}
+
+async function submitOrder() {
+
+  const msg = document.getElementById("orderMessage");
+  msg.textContent = "در حال ثبت سفارش...";
+
+  const selectedShipping = document.querySelector(
+    'input[name="shippingMethod"]:checked'
+  );
+
+  const order = {
+    customer_name: document.getElementById("customerName").value.trim(),
+    phone: document.getElementById("customerPhone").value.trim(),
+    address: document.getElementById("customerAddress").value.trim(),
+    product_id: Number(document.getElementById("orderProductId").value),
+    quantity: Number(document.getElementById("orderQuantity").value),
+    shipping_method: selectedShipping ? selectedShipping.value : ""
+  };
+
+  if (!order.customer_name || !order.phone || !order.address) {
+    msg.textContent = "لطفاً تمام اطلاعات را وارد کنید.";
+    return;
+  }
+
+  if (!order.shipping_method) {
+    msg.textContent = "لطفاً روش ارسال را انتخاب کنید.";
+    return;
+  }
+
+  if (!Number.isInteger(order.quantity) || order.quantity < 1 || order.quantity > 20) {
+    msg.textContent = "تعداد باید بین ۱ تا ۲۰ باشد.";
+    return;
+  }
+
+  try {
+
+    const response = await fetch("/api/orders", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(order)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "ثبت سفارش ناموفق بود");
+    }
+
+    msg.textContent = "سفارش شما با موفقیت ثبت شد.";
+
+    document.getElementById("customerName").value = "";
+    document.getElementById("customerPhone").value = "";
+    document.getElementById("customerAddress").value = "";
+    document.getElementById("orderQuantity").value = "1";
+
+    document.querySelectorAll('input[name="shippingMethod"]').forEach(input => {
+      input.checked = false;
+    });
+
+  } catch (error) {
+
+    msg.textContent = error.message;
+
+  }
+
+}
+
 </script>
 
 </body>
