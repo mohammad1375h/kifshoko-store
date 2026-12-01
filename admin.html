@@ -104,8 +104,10 @@ async function addProduct(){
   name:document.getElementById("name").value.trim(),
   price:Number(document.getElementById("price").value),
   category:document.getElementById("category").value.trim(),
-  stock:Number(document.getElementById("stock").value||0),
-  description:document.getElementById("description").value.trim(),
+stock:Number(document.getElementById("stock").value||0),
+colors:document.getElementById("colors").value.trim(),
+bag_size:document.getElementById("bagSize").value.trim(),
+description:document.getElementById("description").value.trim(),  description:document.getElementById("description").value.trim(),
   image_url:document.getElementById("image").value.trim()
  };
  if(!product.name||!product.price){result.textContent="نام و قیمت را وارد کن";return}
