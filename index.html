@@ -211,7 +211,32 @@ footer {
 
 <label>تعداد</label>
 <input id="orderQuantity" type="number" min="1" max="20" value="1">
+<label>روش ارسال</label>
 
+<div style="margin:12px 0 20px;line-height:2.5">
+
+  <label style="font-weight:normal">
+    <input type="radio" name="shippingMethod" value="پیک">
+    ارسال با پیک
+  </label>
+  <br>
+
+  <label style="font-weight:normal">
+    <input type="radio" name="shippingMethod" value="پست پیشتاز">
+    ارسال با پست پیشتاز
+  </label>
+  <br>
+
+  <label style="font-weight:normal">
+    <input type="radio" name="shippingMethod" value="تیپاکس">
+    ارسال با تیپاکس
+  </label>
+
+</div>
+
+<p style="color:#80543e">
+  هزینه ارسال پس از هماهنگی با مشتری مشخص خواهد شد.
+</p>
 <button onclick="submitOrder()">تأیید و ثبت سفارش</button>
 <button onclick="document.getElementById('orderForm').style.display='none'">انصراف</button>
 
