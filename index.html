@@ -4,10 +4,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fffaf7">
-<title>فروشگاه اینترنتی شیائومی</title>
+<meta name="theme-color" content="#ff6900">
+<meta name="description" content="فروشگاه اینترنتی لوازم و محصولات شیائومی">
+<title>شیائومی‌شاپ | فروشگاه لوازم شیائومی</title>
 
 <style>
+:root {
+  --orange: #ff6900;
+  --dark: #171717;
+  --gray: #707070;
+  --light: #f6f6f6;
+  --white: #fff;
+  --border: #eaeaea;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -18,451 +28,726 @@ html {
 
 body {
   margin: 0;
-  font-family: Tahoma, sans-serif;
-  color: #49372f;
-  background: #fffaf7;
+  font-family: Tahoma, Arial, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+}
+
+button, input, textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* نوار بالایی */
+
+.topbar {
+  background: #171717;
+  color: white;
+  text-align: center;
+  padding: 9px;
+  font-size: 12px;
 }
 
 /* سربرگ */
 
-header {
-  background: #fff;
-  padding: 18px 20px;
-  text-align: center;
-  border-bottom: 1px solid #eee3de;
+.header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
 
-header h1 {
-  margin: 0;
-  color: #80543f;
-  font-size: 32px;
-  letter-spacing: 1px;
+.header-inner {
+  max-width: 1250px;
+  margin: auto;
+  padding: 17px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
-header p {
-  color: #a17b70;
-  margin: 8px 0 0;
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.logo-mark {
+  background: var(--orange);
+  color: white;
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: var(--orange);
+}
+
+.header-links {
+  display: flex;
+  gap: 25px;
   font-size: 13px;
 }
 
-/* منو */
+.header-links a:hover {
+  color: var(--orange);
+}
 
-nav {
+.header-contact {
+  background: #fff2e9;
+  color: var(--orange);
+  padding: 11px 16px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+/* منو دسته‌بندی */
+
+.category-nav {
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+
+.category-inner {
+  max-width: 1250px;
+  margin: auto;
+  padding: 13px 20px;
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 30px;
-  padding: 16px;
-  background: #80543f;
-  color: white;
-  font-size: 14px;
+  gap: 25px;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-size: 13px;
 }
 
-nav a {
-  color: white;
-  text-decoration: none;
-}
-
-nav a:hover {
-  color: #f5d9d5;
-}
-
-/* محتوای اصلی */
-
-main {
-  max-width: 1200px;
-  margin: 25px auto;
-  padding: 15px;
+.category-inner a:hover {
+  color: var(--orange);
 }
 
 /* بنر اصلی */
 
-.hero-banner {
-  position: relative;
-  width: 100%;
-  height: 380px;
+.container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 25px 20px;
+}
+
+.hero {
+  min-height: 350px;
+  border-radius: 22px;
   overflow: hidden;
-  border-radius: 18px;
-  margin-bottom: 35px;
-  background: #f3e1dc;
-  box-shadow: 0 8px 25px rgba(80,50,40,0.10);
-}
-
-.hero-banner img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center;
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(255,250,247,0.02),
-    rgba(255,250,247,0.08),
-    rgba(255,250,247,0.25)
-  );
-}
-
-.hero-text {
-  position: absolute;
-  right: 5%;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(255,250,247,0.90);
-  padding: 25px;
-  border-radius: 15px;
-  max-width: 360px;
-  box-shadow: 0 5px 20px rgba(70,40,30,0.08);
-}
-
-.hero-text span {
-  color: #a16e64;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.hero-text h2 {
-  color: #654334;
-  font-size: 29px;
-  margin: 15px 0;
-}
-
-.hero-text p {
-  color: #765f54;
-  line-height: 2;
-  font-size: 14px;
-}
-
-.hero-text a {
-  display: inline-block;
-  background: #80543f;
+  background:
+    radial-gradient(circle at 20% 30%, #ffad70 0, transparent 32%),
+    linear-gradient(120deg, #222 0%, #333 55%, #171717 100%);
   color: white;
-  padding: 12px 22px;
-  border-radius: 8px;
-  text-decoration: none;
-  margin-top: 8px;
-  font-size: 13px;
-}
-
-.hero-text a:hover {
-  background: #593b2e;
-}
-
-/* معرفی فروشگاه */
-
-.welcome {
-  text-align: center;
-  background: #fff1ed;
-  padding: 25px 15px;
-  border-radius: 15px;
-  border: 1px solid #f0dcd5;
-  margin-bottom: 35px;
-}
-
-.welcome h2 {
-  color: #80543f;
-  font-size: 23px;
-}
-
-.welcome p {
-  color: #8b715e;
-  line-height: 2;
-}
-
-/* عنوان بخش‌ها */
-
-.section-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin: 30px 0 20px;
-  border-bottom: 1px solid #eadbd5;
-  padding-bottom: 12px;
+  padding: 45px 7%;
+  position: relative;
 }
 
-.section-title h2 {
-  color: #654334;
+.hero-content {
+  max-width: 570px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-label {
+  display: inline-block;
+  background: var(--orange);
+  padding: 9px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+}
+
+.hero h1 {
+  font-size: 37px;
+  line-height: 1.7;
+  margin: 15px 0;
+}
+
+.hero p {
+  color: #ddd;
+  font-size: 15px;
+  line-height: 2.2;
+}
+
+.hero-button {
+  display: inline-block;
+  background: var(--orange);
+  color: white;
+  padding: 14px 25px;
+  border-radius: 9px;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.hero-button:hover {
+  background: #e95e00;
+}
+
+.hero-art {
+  font-size: 125px;
+  opacity: .9;
+  filter: drop-shadow(0 15px 20px #0008);
+  direction: ltr;
+}
+
+/* مزایا */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.feature {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 19px 10px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.feature-icon {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 9px;
+}
+
+.feature small {
+  display: block;
+  color: var(--gray);
+  margin-top: 7px;
+  font-size: 11px;
+}
+
+/* عنوان بخش */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 42px 0 20px;
+  gap: 12px;
+}
+
+.section-heading h2 {
   font-size: 21px;
   margin: 0;
 }
 
-/* محصولات */
+.section-heading h2 span {
+  color: var(--orange);
+}
+
+.section-heading small {
+  color: var(--gray);
+  font-size: 12px;
+}
+
+/* جستجو */
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  background: white;
+  font-size: 13px;
+}
+
+.search-box input:focus {
+  border-color: var(--orange);
+}
+
+/* فیلترها */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.filter-btn {
+  border: 1px solid #ddd;
+  background: white;
+  color: #555;
+  padding: 10px 17px;
+  border-radius: 25px;
+  font-size: 12px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--orange);
+  color: white;
+  border-color: var(--orange);
+}
+
+/* کارت محصولات */
 
 .products {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
-  margin-top: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .product {
   background: white;
+  border: 1px solid var(--border);
   border-radius: 15px;
-  padding: 13px;
-  text-align: center;
-  border: 1px solid #eee1dc;
-  box-shadow: 0 5px 18px rgba(80,55,35,0.07);
-  transition: transform 0.25s, box-shadow 0.25s;
+  overflow: hidden;
+  transition: .2s;
   min-width: 0;
 }
 
 .product:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 25px rgba(80,55,35,0.13);
+  box-shadow: 0 10px 25px #00000012;
 }
 
-.product img {
-  width: 100%;
+.product-image {
   height: 220px;
-  object-fit: cover;
-  border-radius: 11px;
-  background: #f8f0ec;
+  background: #f5f5f5;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+}
+
+.product-placeholder {
+  font-size: 65px;
+  color: #bbb;
+}
+
+.product-category {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: white;
+  color: #555;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 10px;
+}
+
+.product-info {
+  padding: 15px;
 }
 
 .product h3 {
-  color: #80543f;
-  font-size: 17px;
-  margin: 15px 0 10px;
+  font-size: 15px;
+  line-height: 1.8;
+  min-height: 45px;
+  margin: 0 0 8px;
 }
 
-.product p {
+.product-description {
+  font-size: 12px;
+  color: var(--gray);
   line-height: 1.9;
-  color: #6d5a4d;
-  font-size: 13px;
+  min-height: 42px;
 }
 
 .product-price {
-  color: #a05d56 !important;
-  font-size: 17px !important;
+  color: var(--orange);
+  font-size: 17px;
   font-weight: bold;
+  margin: 12px 0;
 }
 
-.product-details {
-  background: #fff7f3;
-  border: 1px solid #f0e0d9;
-  border-radius: 10px;
-  padding: 10px;
-  margin: 14px 0;
-  text-align: right;
-  font-size: 13px;
-  line-height: 2.1;
+.product-stock {
+  font-size: 11px;
+  color: #39844c;
+  margin-bottom: 13px;
 }
 
-.product-details p {
-  margin: 3px 0;
-  color: #76503d;
+.product-stock.out {
+  color: #d33;
 }
 
-.product-details strong {
-  color: #80543e;
-}
-
-.product button {
+.order-btn {
   width: 100%;
-  margin: 5px 0;
-}
-
-/* دکمه‌ها */
-
-button {
-  background: linear-gradient(135deg, #a36e62, #80543f);
-  color: white;
   border: 0;
-  border-radius: 9px;
-  padding: 12px 18px;
-  cursor: pointer;
-  font-family: Tahoma;
+  background: var(--orange);
+  color: white;
+  padding: 13px;
+  border-radius: 8px;
   font-size: 13px;
-  transition: 0.2s;
 }
 
-button:hover {
-  background: #593b2e;
+.order-btn:hover {
+  background: #e75e00;
+}
+
+.order-btn:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+/* پیام خالی */
+
+.empty-state {
+  grid-column: 1 / -1;
+  background: white;
+  padding: 45px 15px;
+  text-align: center;
+  border-radius: 15px;
+  color: var(--gray);
+  line-height: 2;
 }
 
 /* فرم سفارش */
 
 #orderForm {
   display: none;
-  background: #fff;
-  border: 1px solid #eadbd5;
-  box-shadow: 0 8px 25px rgba(80,55,35,0.09);
-  padding: 22px;
-  border-radius: 15px;
-  margin-top: 35px;
-  width: 100%;
-  scroll-margin-top: 20px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 25px;
+  margin-top: 40px;
+  scroll-margin-top: 110px;
 }
 
 #orderForm h2 {
-  color: #80543f;
-  text-align: center;
+  font-size: 22px;
+  border-bottom: 2px solid var(--orange);
+  padding-bottom: 15px;
 }
 
-#orderForm input:not([type="radio"]),
-#orderForm textarea {
+.order-summary {
+  background: #fff5ed;
+  border: 1px solid #ffe1ce;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 18px 0;
+  line-height: 2;
+  font-size: 13px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.form-field {
+  margin-bottom: 15px;
+}
+
+.form-field.full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
   display: block;
-  width: 100%;
-  padding: 13px;
-  margin: 10px 0 18px;
-  border: 1px solid #dfcbb7;
-  border-radius: 9px;
-  font-family: Tahoma;
-  background: white;
+  font-size: 13px;
+  margin-bottom: 8px;
+  font-weight: bold;
 }
 
-#orderForm textarea {
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  border: 1px solid #ddd;
+  padding: 13px;
+  border-radius: 9px;
+  outline: none;
+  font-size: 13px;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--orange);
+}
+
+.form-field textarea {
   min-height: 90px;
   resize: vertical;
 }
 
-#orderForm label {
-  color: #76503d;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-#orderForm .shipping-option {
-  font-weight: normal;
-  display: inline-block;
-  margin: 5px 0;
+.shipping-options {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
   line-height: 2;
+  font-size: 13px;
 }
 
-#orderForm input[type="radio"] {
-  accent-color: #80543f;
+.shipping-options label {
+  font-weight: normal;
+}
+
+.shipping-options input {
+  accent-color: var(--orange);
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.submit-btn {
+  background: var(--orange);
+  color: white;
+  border: 0;
+  padding: 14px 25px;
+  border-radius: 9px;
+}
+
+.cancel-btn {
+  background: #eee;
+  color: #333;
+  border: 0;
+  padding: 14px 25px;
+  border-radius: 9px;
 }
 
 #orderMessage {
   line-height: 2;
-  color: #80543f;
+  font-size: 13px;
   font-weight: bold;
 }
 
-/* بخش پایانی */
+/* معرفی دسته‌ها */
+
+.categories-section {
+  margin-top: 45px;
+}
+
+.category-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.category-card {
+  background: white;
+  padding: 20px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  text-align: center;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.category-card:hover {
+  border-color: var(--orange);
+  transform: translateY(-3px);
+}
+
+.category-card b {
+  display: block;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.category-card span {
+  font-size: 30px;
+}
+
+/* فوتر */
 
 footer {
-  text-align: center;
-  padding: 30px 15px;
-  background: #30241f;
-  color: #f7e9e2;
-  margin-top: 50px;
+  margin-top: 55px;
+  background: #171717;
+  color: white;
+  padding: 35px 20px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer h3 {
+  color: var(--orange);
+}
+
+footer p {
+  color: #bbb;
+  font-size: 12px;
   line-height: 2;
 }
 
-footer strong {
-  color: #e7b8a9;
-  font-size: 20px;
+.footer-bottom {
+  border-top: 1px solid #444;
+  text-align: center;
+  margin-top: 25px;
+  padding-top: 20px;
+  font-size: 11px;
+  color: #aaa;
 }
 
-/* نمایش در موبایل */
+/* واکنش‌گرا */
 
-@media (max-width: 600px) {
-
-  header h1 {
-    font-size: 27px;
+@media(max-width: 900px) {
+  .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  nav {
-    gap: 17px;
-    font-size: 12px;
+  .hero h1 {
+    font-size: 30px;
   }
 
-  main {
-    margin: 12px auto;
+  .hero-art {
+    font-size: 90px;
+  }
+}
+
+@media(max-width: 650px) {
+  .header-inner {
+    padding: 12px;
+  }
+
+  .header-links {
+    display: none;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .header-contact {
+    font-size: 10px;
     padding: 10px;
   }
 
-  .hero-banner {
-    height: 290px;
-    border-radius: 12px;
+  .category-inner {
+    gap: 18px;
+    font-size: 12px;
   }
 
-  .hero-banner img {
-    object-position: center;
+  .container {
+    padding: 15px 12px;
   }
 
-  .hero-text {
-    right: 4%;
-    top: auto;
-    bottom: 12px;
-    transform: none;
-    max-width: 230px;
-    padding: 13px;
+  .hero {
+    min-height: 320px;
+    padding: 25px;
   }
 
-  .hero-text h2 {
-    font-size: 19px;
-    margin: 8px 0;
+  .hero h1 {
+    font-size: 25px;
   }
 
-  .hero-text p {
+  .hero p {
+    font-size: 12px;
+  }
+
+  .hero-art {
+    font-size: 65px;
+    position: absolute;
+    left: 15px;
+    bottom: 15px;
+    opacity: .55;
+  }
+
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  .feature {
+    padding: 14px 5px;
     font-size: 11px;
-    margin: 5px 0;
-  }
-
-  .hero-text span {
-    font-size: 11px;
-  }
-
-  .hero-text a {
-    padding: 9px 13px;
-    font-size: 11px;
-  }
-
-  .welcome {
-    padding: 18px 10px;
-  }
-
-  .welcome h2 {
-    font-size: 19px;
   }
 
   .products {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px;
   }
 
-  .product {
-    padding: 9px;
-  }
-
-  .product img {
+  .product-image {
     height: 155px;
   }
 
+  .product-info {
+    padding: 10px;
+  }
+
   .product h3 {
+    font-size: 13px;
+  }
+
+  .product-description {
+    font-size: 11px;
+  }
+
+  .product-price {
     font-size: 14px;
   }
 
-  .product-details {
+  .product-stock {
+    font-size: 10px;
+  }
+
+  .order-btn {
+    padding: 11px 5px;
     font-size: 11px;
-    padding: 7px;
   }
 
-  .product button {
-    font-size: 11px;
-    padding: 10px 5px;
+  .form-grid {
+    grid-template-columns: 1fr;
   }
 
-  .section-title h2 {
-    font-size: 18px;
+  .category-cards {
+    grid-template-columns: repeat(2, 1fr);
   }
 
+  .section-heading h2 {
+    font-size: 17px;
+  }
 }
 
-@media (max-width: 360px) {
+@media(max-width: 360px) {
   .products {
     grid-template-columns: 1fr;
   }
 
-  .product img {
-    height: 210px;
+  .product-image {
+    height: 220px;
   }
 }
 </style>
@@ -470,143 +755,328 @@ footer strong {
 
 <body>
 
-<header>
-  <h1>کیف‌شوکو</h1>
-  <p>زیبایی و کیفیت در کنار هم</p>
-</header>
-
-<nav>
-  <a href="#">خانه</a>
-  <a href="#products">محصولات</a>
-  <a href="#orderForm">ثبت سفارش</a>
-  <a href="#contact">تماس با ما</a>
-</nav>
-
-<main>
-
-<!-- بنر اصلی فروشگاه -->
-
-<section class="hero-banner">
-
-  <img
-    src="/kifshoko-banner.png"
-    alt="مجموعه کیف‌های فروشگاه کیف‌شوکو"
-  >
-
-  <div class="hero-overlay"></div>
-
-  <div class="hero-text">
-
-    <span>مجموعه جدید کیف‌شوکو</span>
-
-    <h2>زیبایی در هر انتخاب</h2>
-
-    <p>
-      کیف‌هایی خاص برای سلیقه‌های خاص
-      <br>
-      همراه با کیفیت و زیبایی
-    </p>
-
-    <a href="#products">مشاهده محصولات</a>
-
-  </div>
-
-</section>
-
-<!-- معرفی فروشگاه -->
-
-<section class="welcome">
-
-  <h2>به فروشگاه کیف‌شوکو خوش آمدید</h2>
-
-  <p>
-    جدیدترین مدل‌های کیف را ببینید و مدل مورد علاقه خود را انتخاب کنید.
-  </p>
-
-</section>
-
-<!-- محصولات -->
-
-<div class="section-title" id="products">
-  <h2>محصولات فروشگاه</h2>
+<div class="topbar">
+  فروشگاه اینترنتی محصولات شیائومی | انتخاب هوشمندانه، خرید آسان
 </div>
 
-<section class="products" id="productList">
-  <p>در حال دریافت محصولات...</p>
-</section>
+<header class="header">
+  <div class="header-inner">
 
-<!-- فرم سفارش -->
+    <a href="#" class="logo">
+      <div class="logo-mark">Mi</div>
+      <div>Xiaomi <span>Shop</span></div>
+    </a>
 
-<section id="orderForm">
+    <nav class="header-links">
+      <a href="#">خانه</a>
+      <a href="#products">محصولات</a>
+      <a href="#categories">دسته‌بندی‌ها</a>
+      <a href="#contact">تماس با ما</a>
+    </nav>
 
-  <h2>ثبت سفارش</h2>
-
-  <input type="hidden" id="orderProductId">
-
-  <label>نام و نام خانوادگی</label>
-  <input id="customerName" type="text" placeholder="نام کامل">
-
-  <label>شماره موبایل</label>
-  <input id="customerPhone" type="tel" placeholder="شماره موبایل">
-
-  <label>آدرس کامل</label>
-  <textarea id="customerAddress" placeholder="آدرس محل تحویل"></textarea>
-
-  <label>تعداد</label>
-  <input id="orderQuantity" type="number" min="1" max="20" value="1">
-
-  <label>روش ارسال</label>
-
-  <div style="margin:12px 0 20px;line-height:2.5">
-
-    <label class="shipping-option">
-      <input type="radio" name="shippingMethod" value="پیک">
-      ارسال با پیک
-    </label>
-    <br>
-
-    <label class="shipping-option">
-      <input type="radio" name="shippingMethod" value="پست پیشتاز">
-      ارسال با پست پیشتاز
-    </label>
-    <br>
-
-    <label class="shipping-option">
-      <input type="radio" name="shippingMethod" value="تیپاکس">
-      ارسال با تیپاکس
-    </label>
+    <a href="#products" class="header-contact">
+      مشاهده محصولات
+    </a>
 
   </div>
+</header>
 
-  <p style="color:#80543e;line-height:2">
-    هزینه ارسال پس از هماهنگی با مشتری مشخص خواهد شد.
-  </p>
+<nav class="category-nav">
+  <div class="category-inner">
+    <a href="#products">همه محصولات</a>
+    <a href="#categories">گوشی و تبلت</a>
+    <a href="#categories">ساعت هوشمند</a>
+    <a href="#categories">هدفون و هندزفری</a>
+    <a href="#categories">پاوربانک و شارژر</a>
+    <a href="#categories">خانه هوشمند</a>
+    <a href="#categories">لوازم جانبی</a>
+  </div>
+</nav>
 
-  <button id="submitOrderButton" onclick="submitOrder()">
-    تأیید و ثبت سفارش
-  </button>
+<main class="container">
 
-  <button type="button" onclick="closeOrderForm()">
-    انصراف
-  </button>
+  <section class="hero">
 
-  <p id="orderMessage"></p>
+    <div class="hero-content">
 
-</section>
+      <span class="hero-label">
+        دنیای تکنولوژی
+      </span>
+
+      <h1>
+        دنیای هوشمند<br>
+        با محصولات شیائومی
+      </h1>
+
+      <p>
+        جدیدترین لوازم دیجیتال و محصولات هوشمند
+        را در فروشگاه ما مشاهده کنید.
+      </p>
+
+      <a href="#products" class="hero-button">
+        مشاهده محصولات
+      </a>
+
+    </div>
+
+    <div class="hero-art">📱</div>
+
+  </section>
+
+  <section class="features">
+
+    <div class="feature">
+      <span class="feature-icon">📦</span>
+      تنوع محصولات
+      <small>انتخاب از دسته‌های مختلف</small>
+    </div>
+
+    <div class="feature">
+      <span class="feature-icon">🛒</span>
+      ثبت سفارش آسان
+      <small>سفارش اینترنتی ساده</small>
+    </div>
+
+    <div class="feature">
+      <span class="feature-icon">📞</span>
+      پشتیبانی مشتریان
+      <small>هماهنگی سفارش‌ها</small>
+    </div>
+
+    <div class="feature">
+      <span class="feature-icon">🚚</span>
+      روش‌های ارسال
+      <small>پیک، پست و تیپاکس</small>
+    </div>
+
+  </section>
+
+  <section id="categories" class="categories-section">
+
+    <div class="section-heading">
+      <h2>دسته‌بندی <span>محصولات</span></h2>
+      <small>محصول موردنظرت را انتخاب کن</small>
+    </div>
+
+    <div class="category-cards">
+
+      <div class="category-card" onclick="chooseCategory('گوشی و تبلت')">
+        <span>📱</span>
+        <b>گوشی و تبلت</b>
+      </div>
+
+      <div class="category-card" onclick="chooseCategory('ساعت هوشمند')">
+        <span>⌚</span>
+        <b>ساعت و مچ‌بند هوشمند</b>
+      </div>
+
+      <div class="category-card" onclick="chooseCategory('هدفون و هندزفری')">
+        <span>🎧</span>
+        <b>هدفون و هندزفری</b>
+      </div>
+
+      <div class="category-card" onclick="chooseCategory('پاوربانک و شارژر')">
+        <span>🔋</span>
+        <b>پاوربانک و شارژر</b>
+      </div>
+
+      <div class="category-card" onclick="chooseCategory('لوازم جانبی')">
+        <span>🔌</span>
+        <b>لوازم جانبی موبایل</b>
+      </div>
+
+      <div class="category-card" onclick="chooseCategory('خانه هوشمند')">
+        <span>🏠</span>
+        <b>خانه هوشمند</b>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="products">
+
+    <div class="section-heading">
+      <h2>محصولات <span>فروشگاه</span></h2>
+      <small id="productCount">در حال دریافت...</small>
+    </div>
+
+    <div class="search-box">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="نام محصول موردنظر را جستجو کنید..."
+        oninput="renderProducts()"
+      >
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active"
+        onclick="setCategory('همه',this)">
+        همه محصولات
+      </button>
+    </div>
+
+    <div class="products" id="productList">
+      <div class="empty-state">
+        در حال دریافت محصولات...
+      </div>
+    </div>
+
+  </section>
+
+  <!-- فرم سفارش -->
+
+  <section id="orderForm">
+
+    <h2>ثبت سفارش محصول</h2>
+
+    <input type="hidden" id="orderProductId">
+
+    <div class="order-summary" id="orderSummary">
+      محصول انتخاب شده
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-field">
+        <label>نام و نام خانوادگی</label>
+        <input
+          id="customerName"
+          type="text"
+          maxlength="100"
+          placeholder="نام کامل خود را وارد کنید"
+        >
+      </div>
+
+      <div class="form-field">
+        <label>شماره موبایل</label>
+        <input
+          id="customerPhone"
+          type="tel"
+          maxlength="30"
+          placeholder="09123456789"
+        >
+      </div>
+
+      <div class="form-field">
+        <label>تعداد</label>
+        <input
+          id="orderQuantity"
+          type="number"
+          min="1"
+          max="20"
+          value="1"
+          onchange="updateOrderSummary()"
+        >
+      </div>
+
+      <div class="form-field full">
+        <label>آدرس کامل محل تحویل</label>
+        <textarea
+          id="customerAddress"
+          maxlength="1000"
+          placeholder="استان، شهر، خیابان و آدرس کامل"
+        ></textarea>
+      </div>
+
+      <div class="form-field full">
+        <label>روش ارسال</label>
+
+        <div class="shipping-options">
+
+          <label>
+            <input type="radio" name="shippingMethod" value="پیک">
+            پیک
+          </label>
+
+          <label>
+            <input type="radio" name="shippingMethod" value="پست پیشتاز">
+            پست پیشتاز
+          </label>
+
+          <label>
+            <input type="radio" name="shippingMethod" value="تیپاکس">
+            تیپاکس
+          </label>
+
+        </div>
+      </div>
+
+    </div>
+
+    <p style="font-size:12px;color:#777;line-height:2">
+      هزینه ارسال پس از هماهنگی با مشتری مشخص خواهد شد.
+      ثبت سفارش به معنی پرداخت آنلاین نیست.
+    </p>
+
+    <div class="form-actions">
+
+      <button
+        class="submit-btn"
+        id="submitOrderButton"
+        onclick="submitOrder()">
+        تأیید و ثبت سفارش
+      </button>
+
+      <button
+        class="cancel-btn"
+        type="button"
+        onclick="closeOrderForm()">
+        انصراف
+      </button>
+
+    </div>
+
+    <p id="orderMessage"></p>
+
+  </section>
 
 </main>
 
 <footer id="contact">
-  <strong>کیف‌شوکو</strong>
-  <p>زیبایی و کیفیت در کنار هم</p>
-  <p>تمام حقوق برای فروشگاه کیف‌شوکو محفوظ است.</p>
+
+  <div class="footer-inner">
+
+    <div>
+      <h3>Xiaomi Shop</h3>
+      <p>
+        فروشگاه اینترنتی محصولات و لوازم دیجیتال شیائومی.
+        انتخاب محصولات کاربردی برای زندگی هوشمند.
+      </p>
+    </div>
+
+    <div>
+      <h3>دسترسی سریع</h3>
+      <p><a href="#products">مشاهده محصولات</a></p>
+      <p><a href="#categories">دسته‌بندی‌ها</a></p>
+      <p><a href="#contact">تماس با ما</a></p>
+    </div>
+
+    <div>
+      <h3>راهنمای خرید</h3>
+      <p>محصول موردنظر را انتخاب کنید.</p>
+      <p>اطلاعات خود را وارد کنید.</p>
+      <p>سفارش شما برای هماهنگی ثبت می‌شود.</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    فروشگاه مستقل محصولات شیائومی | تمامی حقوق محفوظ است.
+  </div>
+
 </footer>
 
 <script>
 
-// ایمن‌سازی متن‌ها برای نمایش در صفحه
-function escapeHTML(value) {
+let allProducts = [];
+let activeCategory = "همه";
+let selectedProduct = null;
 
+
+// ایمن‌سازی اطلاعات
+function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -614,16 +1084,19 @@ function escapeHTML(value) {
     '"': "&quot;",
     "'": "&#39;"
   }[c]));
-
 }
 
 
-// دریافت محصولات از سرور
+// تبدیل قیمت
+function formatPrice(value) {
+  return Number(value || 0).toLocaleString("fa-IR");
+}
+
+
+// دریافت محصولات از دیتابیس
 async function loadProducts() {
 
   const container = document.getElementById("productList");
-
-  container.innerHTML = "<p>در حال دریافت محصولات...</p>";
 
   try {
 
@@ -636,91 +1109,286 @@ async function loadProducts() {
     }
 
     const data = await response.json();
-    const products = data.products || [];
 
-    if (products.length === 0) {
-      container.innerHTML = "<p>هنوز محصولی ثبت نشده است.</p>";
-      return;
-    }
+    allProducts = Array.isArray(data.products)
+      ? data.products
+      : [];
 
-    container.innerHTML = products.map(product => `
-
-      <div class="product">
-
-        <img
-          src="${escapeHTML(product.image_url || "https://placehold.co/400x300?text=Bag")}"
-          alt="${escapeHTML(product.name)}"
-          loading="lazy"
-          onerror="this.onerror=null;this.src='https://placehold.co/400x300?text=Bag'"
-        >
-
-        <h3>${escapeHTML(product.name)}</h3>
-
-        <p class="product-price">
-          ${Number(product.price).toLocaleString("fa-IR")} تومان
-        </p>
-
-        <p>${escapeHTML(product.description || "")}</p>
-
-        <div class="product-details">
-
-          <p>
-            <strong>رنگ‌بندی:</strong>
-            ${escapeHTML(product.colors || "ثبت نشده")}
-          </p>
-
-          <p>
-            <strong>موجودی انبار:</strong>
-            ${Number(product.stock || 0).toLocaleString("fa-IR")} عدد
-          </p>
-
-          <p>
-            <strong>ابعاد کیف:</strong>
-            ${escapeHTML(product.bag_size || "ثبت نشده")}
-          </p>
-
-        </div>
-
-        <button
-          onclick="showOrderForm(${Number(product.id)})"
-          ${Number(product.stock || 0) <= 0 ? "disabled style='opacity:0.5;cursor:not-allowed'" : ""}
-        >
-          ${Number(product.stock || 0) <= 0 ? "ناموجود" : "ثبت سفارش"}
-        </button>
-
-      </div>
-
-    `).join("");
+    buildFilters();
+    renderProducts();
 
   } catch (error) {
 
-    container.innerHTML =
-      "<p>خطا در دریافت محصولات. لطفاً صفحه را دوباره بارگذاری کنید.</p>";
+    container.innerHTML = `
+      <div class="empty-state">
+        دریافت محصولات با مشکل مواجه شد.
+        <br>
+        لطفاً صفحه را دوباره بارگذاری کنید.
+      </div>
+    `;
 
   }
 
 }
 
 
-// بارگذاری اولیه محصولات
-loadProducts();
+// ساخت فیلتر دسته‌بندی
+function buildFilters() {
+
+  const categories = [
+    ...new Set(
+      allProducts
+        .map(p => String(p.category || "").trim())
+        .filter(Boolean)
+    )
+  ];
+
+  const filters = document.getElementById("filters");
+
+  filters.innerHTML = `
+    <button class="filter-btn active"
+      onclick="setCategory('همه',this)">
+      همه محصولات
+    </button>
+  `;
+
+  categories.forEach(category => {
+
+    const button = document.createElement("button");
+
+    button.className = "filter-btn";
+    button.textContent = category;
+
+    button.onclick = function() {
+      setCategory(category, this);
+    };
+
+    filters.appendChild(button);
+
+  });
+
+}
+
+
+// انتخاب دسته‌بندی
+function setCategory(category, button) {
+
+  activeCategory = category;
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  renderProducts();
+
+}
+
+
+// انتخاب دسته‌بندی از کارت
+function chooseCategory(category) {
+
+  const found = allProducts.some(p =>
+    String(p.category || "").includes(category)
+  );
+
+  if (!found) {
+    activeCategory = "همه";
+  } else {
+    activeCategory = category;
+  }
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+
+    btn.classList.toggle(
+      "active",
+      btn.textContent === activeCategory ||
+      (activeCategory === "همه" && btn.textContent === "همه محصولات")
+    );
+
+  });
+
+  document.getElementById("products").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  renderProducts();
+
+}
+
+
+// نمایش محصولات
+function renderProducts() {
+
+  const container = document.getElementById("productList");
+
+  const search = document.getElementById("searchInput")
+    .value.trim().toLowerCase();
+
+  const filtered = allProducts.filter(product => {
+
+    const name = String(product.name || "").toLowerCase();
+    const description = String(product.description || "").toLowerCase();
+    const category = String(product.category || "").toLowerCase();
+
+    const matchesSearch =
+      name.includes(search) ||
+      description.includes(search) ||
+      category.includes(search);
+
+    const matchesCategory =
+      activeCategory === "همه" ||
+      category.includes(activeCategory.toLowerCase());
+
+    return matchesSearch && matchesCategory;
+
+  });
+
+  document.getElementById("productCount").textContent =
+    formatPrice(filtered.length) + " محصول";
+
+  if (!filtered.length) {
+
+    container.innerHTML = `
+      <div class="empty-state">
+        محصولی در این دسته‌بندی پیدا نشد.
+      </div>
+    `;
+
+    return;
+  }
+
+  container.innerHTML = filtered.map(product => {
+
+    const stock = Number(product.stock || 0);
+    const price = Number(product.price || 0);
+
+    const image = String(product.image_url || "").trim();
+
+    return `
+
+      <article class="product">
+
+        <div class="product-image">
+
+          ${
+            image
+              ? `<img
+                  src="${escapeHTML(image)}"
+                  alt="${escapeHTML(product.name)}"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+                >`
+              : ""
+          }
+
+          <div class="product-placeholder"
+            style="${image ? "display:none" : ""}">
+            📦
+          </div>
+
+          <span class="product-category">
+            ${escapeHTML(product.category || "شیائومی")}
+          </span>
+
+        </div>
+
+        <div class="product-info">
+
+          <h3>${escapeHTML(product.name)}</h3>
+
+          <p class="product-description">
+            ${escapeHTML(product.description || "محصول باکیفیت از مجموعه شیائومی")}
+          </p>
+
+          <div class="product-price">
+            ${formatPrice(price)} تومان
+          </div>
+
+          <div class="product-stock ${stock <= 0 ? "out" : ""}">
+            ${
+              stock > 0
+                ? "موجودی: " + formatPrice(stock) + " عدد"
+                : "ناموجود"
+            }
+          </div>
+
+          <button
+            class="order-btn"
+            onclick="showOrderForm(${Number(product.id)})"
+            ${stock <= 0 ? "disabled" : ""}>
+            ${stock <= 0 ? "ناموجود" : "ثبت سفارش"}
+          </button>
+
+        </div>
+
+      </article>
+
+    `;
+
+  }).join("");
+
+}
 
 
 // نمایش فرم سفارش
 function showOrderForm(productId) {
 
-  document.getElementById("orderProductId").value = productId;
+  selectedProduct = allProducts.find(
+    p => Number(p.id) === Number(productId)
+  );
 
-  const form = document.getElementById("orderForm");
+  if (!selectedProduct) {
+    alert("محصول پیدا نشد.");
+    return;
+  }
 
-  form.style.display = "block";
+  if (Number(selectedProduct.stock || 0) <= 0) {
+    alert("این محصول موجود نیست.");
+    return;
+  }
+
+  document.getElementById("orderProductId").value =
+    selectedProduct.id;
+
+  document.getElementById("orderQuantity").value = "1";
 
   document.getElementById("orderMessage").textContent = "";
 
-  form.scrollIntoView({
+  document.getElementById("orderForm").style.display = "block";
+
+  updateOrderSummary();
+
+  document.getElementById("orderForm").scrollIntoView({
     behavior: "smooth",
     block: "start"
   });
+
+}
+
+
+// نمایش خلاصه سفارش
+function updateOrderSummary() {
+
+  if (!selectedProduct) return;
+
+  const quantity = Number(
+    document.getElementById("orderQuantity").value || 1
+  );
+
+  const total = Number(selectedProduct.price || 0) * quantity;
+
+  document.getElementById("orderSummary").innerHTML = `
+    <strong>محصول:</strong>
+    ${escapeHTML(selectedProduct.name)}
+    <br>
+    <strong>قیمت واحد:</strong>
+    ${formatPrice(selectedProduct.price)} تومان
+    <br>
+    <strong>مبلغ تقریبی کل:</strong>
+    ${formatPrice(total)} تومان
+  `;
 
 }
 
@@ -730,18 +1398,21 @@ function closeOrderForm() {
 
   document.getElementById("orderForm").style.display = "none";
 
+  selectedProduct = null;
+
 }
 
 
-// ثبت سفارش مشتری
+// ثبت سفارش
 async function submitOrder() {
 
   const msg = document.getElementById("orderMessage");
-  const submitButton = document.getElementById("submitOrderButton");
+  const button = document.getElementById("submitOrderButton");
 
-  msg.textContent = "در حال ثبت سفارش...";
-
-  submitButton.disabled = true;
+  if (!selectedProduct) {
+    msg.textContent = "لطفاً ابتدا محصول را انتخاب کنید.";
+    return;
+  }
 
   const selectedShipping = document.querySelector(
     'input[name="shippingMethod"]:checked'
@@ -749,44 +1420,39 @@ async function submitOrder() {
 
   const order = {
 
-    customer_name: document.getElementById("customerName").value.trim(),
+    customer_name:
+      document.getElementById("customerName").value.trim(),
 
-    phone: document.getElementById("customerPhone").value.trim(),
+    phone:
+      document.getElementById("customerPhone").value.trim(),
 
-    address: document.getElementById("customerAddress").value.trim(),
+    address:
+      document.getElementById("customerAddress").value.trim(),
 
-    product_id: Number(document.getElementById("orderProductId").value),
+    product_id:
+      Number(document.getElementById("orderProductId").value),
 
-    quantity: Number(document.getElementById("orderQuantity").value),
+    quantity:
+      Number(document.getElementById("orderQuantity").value),
 
-    shipping_method: selectedShipping ? selectedShipping.value : ""
+    shipping_method:
+      selectedShipping ? selectedShipping.value : ""
 
   };
 
+
   if (!order.customer_name || !order.phone || !order.address) {
-
     msg.textContent = "لطفاً تمام اطلاعات را وارد کنید.";
-
-    submitButton.disabled = false;
-
     return;
   }
 
   if (!/^09\d{9}$/.test(order.phone)) {
-
-    msg.textContent = "شماره موبایل را به‌صورت صحیح وارد کنید.";
-
-    submitButton.disabled = false;
-
+    msg.textContent = "شماره موبایل باید با 09 شروع شود و 11 رقم باشد.";
     return;
   }
 
   if (!order.shipping_method) {
-
     msg.textContent = "لطفاً روش ارسال را انتخاب کنید.";
-
-    submitButton.disabled = false;
-
     return;
   }
 
@@ -795,13 +1461,17 @@ async function submitOrder() {
     order.quantity < 1 ||
     order.quantity > 20
   ) {
-
     msg.textContent = "تعداد باید بین ۱ تا ۲۰ باشد.";
-
-    submitButton.disabled = false;
-
     return;
   }
+
+  if (order.quantity > Number(selectedProduct.stock || 0)) {
+    msg.textContent = "تعداد درخواستی بیشتر از موجودی انبار است.";
+    return;
+  }
+
+  button.disabled = true;
+  msg.textContent = "در حال ثبت سفارش...";
 
   try {
 
@@ -820,19 +1490,15 @@ async function submitOrder() {
     const data = await response.json();
 
     if (!response.ok) {
-
       throw new Error(data.message || "ثبت سفارش ناموفق بود");
-
     }
 
-    msg.textContent = "سفارش شما با موفقیت ثبت شد. از خرید شما سپاسگزاریم.";
+    msg.textContent =
+      "سفارش شما با موفقیت ثبت شد. برای هماهنگی با شما تماس گرفته خواهد شد.";
 
     document.getElementById("customerName").value = "";
-
     document.getElementById("customerPhone").value = "";
-
     document.getElementById("customerAddress").value = "";
-
     document.getElementById("orderQuantity").value = "1";
 
     document.querySelectorAll(
@@ -841,17 +1507,23 @@ async function submitOrder() {
       input.checked = false;
     });
 
+    selectedProduct = null;
+
   } catch (error) {
 
     msg.textContent = error.message;
 
   } finally {
 
-    submitButton.disabled = false;
+    button.disabled = false;
 
   }
 
 }
+
+
+// شروع
+loadProducts();
 
 </script>
 
